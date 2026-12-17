@@ -22,14 +22,17 @@
         "richcongress/bundle-toolbox": "^2.0"
     },
     "require-dev": {
+        "phpstan/phpstan": "^2.0",
         "phpunit/phpunit": "^9.5",
-        "richcongress/static-analysis": "^0.2",
+        "richcongress/static-analysis": "^0.3",
         "richcongress/test-suite": "^0.2",
-        "roave/security-advisories": "dev-latest"
+        "roave/security-advisories": "dev-latest",
+        "vierwd/composer-githooks": "^1.3"
     },
     "autoload": {
         "psr-4": {
-            "RichId\\CacheBundle\\": "src/"
+            "RichId\\CacheBundle\\": "src/",
+            "RichId\\CacheBundle\\PhpstanCustomRules\\": "PhpstanCustomRules/"
         }
     },
     "autoload-dev": {
@@ -41,25 +44,14 @@
         "discard-changes": true,
         "sort-packages": true,
         "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "vierwd/composer-githooks": true
         }
     },
-    "scripts": {
-        "post-install-cmd": [
-            "[ $COMPOSER_DEV_MODE -eq 0 ] || cghooks add --ignore-lock"
-        ],
-        "post-update-cmd": [
-            "[ $COMPOSER_DEV_MODE -eq 0 ] || cghooks update"
-        ]
-    },
     "extra": {
-        "hooks": {
-            "pre-commit": [
-                "docker-compose exec -T application ./vendor/bin/php-cs-fixer fix ."
-            ],
-            "pre-push": [
-                "docker-compose exec -T application ./vendor/bin/php-cs-fixer fix . --dry-run",
-                "docker-compose exec -T application ./vendor/bin/static_analysis"
+        "phpstan": {
+            "includes": [
+                "PhpstanCustomRules/extension.neon"
             ]
         }
     }

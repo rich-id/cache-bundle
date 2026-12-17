@@ -5,3 +5,7 @@ parameters:
         - tests
     excludePaths:
         - tests/Resources
+includes:
+   - phpstan-baseline.neon
+rules:
+   - RichId\CacheBundle\PhpstanCustomRules\ValidCacheKeyRule

@@ -1,0 +1,4 @@
+#! /usr/bin/env sh
+
+docker compose exec -T application ./vendor/bin/php-cs-fixer fix . --dry-run
+docker compose exec -T application ./vendor/bin/static_analysis

@@ -1,0 +1,16 @@
+parametersSchema:
+    cacheKey: structure([
+        methods: arrayOf(arrayOf(anyOf('single', 'list', 'keys', 'singleOrList')))
+    ])
+
+parameters:
+    cacheKey:
+        methods: []
+
+services:
+    -
+        class: RichId\CacheBundle\PhpstanCustomRules\ValidCacheKeyRule
+        arguments:
+            extraMethods: %cacheKey.methods%
+        tags:
+            - phpstan.rules.rule
